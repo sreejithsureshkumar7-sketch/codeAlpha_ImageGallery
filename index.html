@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeAlpha Image Gallery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Image Gallery</h1>
+    <p>CodeAlpha Frontend Development Task 1</p>
+  </header>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="nature">Nature</button>
+    <button class="filter-btn" data-filter="city">City</button>
+    <button class="filter-btn" data-filter="travel">Travel</button>
+  </div>
+
+  <section class="gallery">
+    <img src="https://picsum.photos/id/1015/600/400" data-category="nature" alt="Nature Image">
+    <img src="https://picsum.photos/id/1011/600/400" data-category="travel" alt="Travel Image">
+    <img src="https://picsum.photos/id/1016/600/400" data-category="nature" alt="Nature Image">
+    <img src="https://picsum.photos/id/1025/600/400" data-category="travel" alt="Travel Image">
+    <img src="https://picsum.photos/id/1031/600/400" data-category="city" alt="City Image">
+    <img src="https://picsum.photos/id/1043/600/400" data-category="city" alt="City Image">
+    <img src="https://picsum.photos/id/1050/600/400" data-category="nature" alt="Nature Image">
+    <img src="https://picsum.photos/id/1067/600/400" data-category="travel" alt="Travel Image">
+  </section>
+
+  <div class="lightbox" id="lightbox">
+    <span class="close">&times;</span>
+    <button class="nav prev">&#10094;</button>
+    <img id="lightbox-img" src="" alt="Preview">
+    <button class="nav next">&#10095;</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
