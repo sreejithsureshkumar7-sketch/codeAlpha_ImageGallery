@@ -8,33 +8,47 @@
 </head>
 <body>
   <header>
-    <h1>Image Gallery</h1>
+    <div class="brand">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
+      <h1>Image Gallery <span lang="ta">/ படத் தொகுப்பு</span></h1>
+    </div>
     <p>CodeAlpha Frontend Development Task 1</p>
   </header>
 
-  <div class="filters">
-    <button class="filter-btn active" data-filter="all">All</button>
-    <button class="filter-btn" data-filter="nature">Nature</button>
-    <button class="filter-btn" data-filter="city">City</button>
-    <button class="filter-btn" data-filter="travel">Travel</button>
-  </div>
+  <nav class="filters" aria-label="Filter images / படங்களை வடிகட்டு">
+    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All <span lang="ta">/ அனைத்தும்</span></button>
+    <button type="button" class="filter-btn" data-filter="nature" aria-pressed="false">Nature <span lang="ta">/ இயற்கை</span></button>
+    <button type="button" class="filter-btn" data-filter="city" aria-pressed="false">City <span lang="ta">/ நகரம்</span></button>
+    <button type="button" class="filter-btn" data-filter="travel" aria-pressed="false">Travel <span lang="ta">/ பயணம்</span></button>
+  </nav>
+  <p id="galleryStatus" class="status" role="status" aria-live="polite"></p>
 
   <section class="gallery">
-    <img src="https://picsum.photos/id/1015/600/400" data-category="nature" alt="Nature Image">
-    <img src="https://picsum.photos/id/1011/600/400" data-category="travel" alt="Travel Image">
-    <img src="https://picsum.photos/id/1016/600/400" data-category="nature" alt="Nature Image">
-    <img src="https://picsum.photos/id/1025/600/400" data-category="travel" alt="Travel Image">
-    <img src="https://picsum.photos/id/1031/600/400" data-category="city" alt="City Image">
-    <img src="https://picsum.photos/id/1043/600/400" data-category="city" alt="City Image">
-    <img src="https://picsum.photos/id/1050/600/400" data-category="nature" alt="Nature Image">
-    <img src="https://picsum.photos/id/1067/600/400" data-category="travel" alt="Travel Image">
+    <img src="https://picsum.photos/id/1015/600/400" data-category="nature" alt="Nature Image" loading="lazy" tabindex="0">
+    <img src="https://picsum.photos/id/1011/600/400" data-category="travel" alt="Travel Image" loading="lazy" tabindex="0">
+    <img src="https://picsum.photos/id/1016/600/400" data-category="nature" alt="Nature Image" loading="lazy" tabindex="0">
+    <img src="https://picsum.photos/id/1025/600/400" data-category="travel" alt="Travel Image" loading="lazy" tabindex="0">
+    <img src="https://picsum.photos/id/1031/600/400" data-category="city" alt="City Image" loading="lazy" tabindex="0">
+    <img src="https://picsum.photos/id/1043/600/400" data-category="city" alt="City Image" loading="lazy" tabindex="0">
+    <img src="https://picsum.photos/id/1050/600/400" data-category="nature" alt="Nature Image" loading="lazy" tabindex="0">
+    <img src="https://picsum.photos/id/1067/600/400" data-category="travel" alt="Travel Image" loading="lazy" tabindex="0">
   </section>
+  <p id="galleryEmpty" class="empty" hidden>No images in this category.<br><span lang="ta">இந்தப் பிரிவில் படங்கள் இல்லை.</span></p>
 
-  <div class="lightbox" id="lightbox">
-    <span class="close">&times;</span>
-    <button class="nav prev">&#10094;</button>
-    <img id="lightbox-img" src="" alt="Preview">
-    <button class="nav next">&#10095;</button>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview / பட முன்னோட்டம்">
+    <button type="button" class="close" aria-label="Close / மூடு">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <button type="button" class="nav prev" aria-label="Previous image / முந்தைய படம்">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+    </button>
+    <figure>
+      <img id="lightbox-img" src="" alt="Preview">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button type="button" class="nav next" aria-label="Next image / அடுத்த படம்">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+    </button>
   </div>
 
   <script src="script.js"></script>
